@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MKG sales</title>
+  <!-- Load Tailwind CSS for responsive layout and purple & white styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#faf7ff',
+              100: '#f3ebff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              500: '#9333ea',
+              600: '#7e22ce',
+              700: '#6b21a8',
+              800: '#581c87',
+              900: '#3b0764',
+              950: '#240b3d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-b from-brand-100 via-brand-50 to-white text-brand-950 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Top-Left Business Logo & Brand Name -->
+      <a href="#home" id="brandHomeLink" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-xl bg-brand-100 border border-brand-200 p-1 flex items-center justify-center overflow-hidden shadow-xs group-hover:border-brand-500 transition">
+          <img
+            src="MKG logo.png"
+            alt="MKG sales logo"
+            id="headerLogo"
+            class="w-full h-full object-contain rounded-lg"
+          />
+        </div>
+        <div>
+          <span class="block text-xl font-extrabold tracking-tight text-brand-900 leading-none">MKG sales</span>
+          <span class="block text-[11px] font-medium text-brand-600 mt-0.5">Direct WhatsApp Store</span>
+        </div>
+      </a>
+
+      <!-- Two Navigation Tabs: Home & Admin Panel -->
+      <nav aria-label="Main Navigation" class="flex items-center gap-1.5 bg-brand-100 p-1.5 rounded-xl border border-brand-200">
+        <button
+          type="button"
+          id="tabHomeBtn"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-brand-700 text-white shadow-xs"
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          id="tabAdminBtn"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-brand-900 hover:bg-brand-200/70 flex items-center gap-1.5"
+        >
+          <span id="adminTabLockDot" class="w-2 h-2 rounded-full bg-brand-500" title="Locked"></span>
+          <span>Admin Panel</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+
+    <!-- ==================== HOME TAB (CUSTOMER STOREFRONT) ==================== -->
+    <section id="homeView" aria-label="Customer Storefront">
+      <!-- Hero & Search-Only Bar (No category options) -->
+      <div class="bg-white border border-brand-200 rounded-2xl p-5 sm:p-7 shadow-sm mb-7 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-brand-100/70 pointer-events-none"></div>
+        <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">MKG sales Catalog</h1>
+            <p class="text-sm sm:text-base text-brand-800/75 mt-1">
+              Search products below and tap <span class="font-semibold text-brand-700">Get Price</span> or <span class="font-semibold text-brand-700">Buy</span> to chat with us directly on WhatsApp.
+            </p>
+          </div>
+          <span id="productCountBadge" class="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-100 text-brand-800 border border-brand-200 shrink-0">
+            0 Products
+          </span>
+        </div>
+
+        <!-- Search Input Only -->
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-brand-500 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products by name, price, or description..."
+            autocomplete="off"
+            class="w-full pl-11 pr-20 py-3.5 rounded-xl bg-brand-50 border-2 border-brand-200 text-brand-950 placeholder-brand-800/45 text-sm sm:text-base focus:outline-none focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 transition"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="hidden absolute right-2.5 px-3 py-1.5 rounded-lg bg-brand-200 text-brand-900 text-xs font-semibold hover:bg-brand-300 transition cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== ADMIN PANEL TAB ==================== -->
+    <section id="adminView" class="hidden" aria-label="Admin Panel">
+
+      <!-- Admin Login Gate (Visible when locked) -->
+      <div id="adminLoginGate" class="max-w-md mx-auto bg-white border border-brand-200 rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="w-12 h-12 rounded-2xl bg-brand-100 border border-brand-200 text-brand-700 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+
+        <h1 class="text-xl sm:text-2xl font-extrabold text-brand-900">Admin Panel Access</h1>
+        <p class="text-sm text-brand-800/75 mt-1">
+          Enter the admin password to add, edit, or delete products and manage store settings.
+        </p>
+
+        <form id="adminLoginForm" class="mt-5 space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+              Admin Password
+            </label>
+            <div class="relative flex items-center">
+              <input
+                type="password"
+                id="adminPasswordInput"
+                required
+                autocomplete="current-password"
+                placeholder="Enter admin password"
+                class="w-full pl-3.5 pr-16 py-2.5 rounded-xl bg-brand-50 border-2 border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+              />
+              <button
+                type="button"
+                id="toggleLoginPwdBtn"
+                class="absolute right-2.5 px-2.5 py-1 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-semibold cursor-pointer"
+              >
+                Show
+              </button>
+            </div>
+            <p id="adminLoginError" class="hidden text-xs font-semibold text-red-600 mt-1.5">
+              Incorrect password. Please try again.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
+          >
+            Unlock Admin Panel
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-brand-100 flex items-center justify-between text-xs text-brand-800/70">
+          <span>Restricted to authorized admins</span>
+          <button type="button" id="backToStoreBtn" class="font-semibold text-brand-700 hover:underline cursor-pointer">
+            Back to Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Dashboard (Hidden until authenticated) -->
+      <div id="adminUnlockedContent" class="hidden space-y-6">
+        <!-- Admin Status & Lock Header Bar -->
+        <div class="bg-white border border-brand-200 rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-100 text-brand-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-bold text-brand-900">Admin Mode Unlocked</span>
+              <span class="block text-xs text-brand-800/70">Only authenticated admins can modify products, logo, or security settings.</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="lockAdminBtn"
+            class="px-4 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 border border-brand-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Lock Admin Panel</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Add/Edit Product Form, Logo Settings & Admin Security -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Add / Edit Product Card -->
+            <div class="bg-white border border-brand-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <h2 id="productFormTitle" class="text-lg font-bold text-brand-900 pb-3 mb-4 border-b border-brand-100">
+                Add New Product
+              </h2>
+
+              <form id="productForm" class="space-y-4">
+                <input type="hidden" id="editProductId" />
+
+                <div>
+                  <label for="prodName" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Product Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="prodName"
+                    required
+                    placeholder="e.g., MKG Wireless Earbuds"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodPrice" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Price (Optional — leave blank if quote on request)
+                  </label>
+                  <input
+                    type="text"
+                    id="prodPrice"
+                    placeholder="e.g., ₹1,499 or Ask for Price"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodLink" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Product Link
+                  </label>
+                  <input
+                    type="url"
+                    id="prodLink"
+                    placeholder="https://example.com/product-details"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodImageUrl" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Product Photo URL
+                  </label>
+                  <input
+                    type="text"
+                    id="prodImageUrl"
+                    placeholder="https://... or image path"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="prodImageFile" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Or Upload Product Photo
+                  </label>
+                  <input
+                    type="file"
+                    id="prodImageFile"
+                    accept="image/*"
+                    class="w-full text-xs text-brand-800 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-800 hover:file:bg-brand-200 cursor-pointer"
+                  />
+                </div>
+
+                <!-- Live Product Photo Preview -->
+                <div class="p-3 rounded-xl bg-brand-50 border border-brand-200 flex items-center gap-3">
+                  <img
+                    id="prodLivePreviewImg"
+                    src=""
+                    alt="Product photo preview"
+                    class="w-16 h-16 rounded-lg object-cover bg-white border border-brand-200 shrink-0"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-bold text-brand-900">Live Photo Preview</p>
+                    <p id="prodPreviewHint" class="text-[11px] text-brand-800/70 mt-0.5 truncate">
+                      Upload an image or paste a URL above to preview.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    id="clearProdImgBtn"
+                    class="hidden px-2.5 py-1.5 rounded-lg bg-white border border-brand-200 text-[11px] font-semibold text-brand-800 hover:bg-brand-100 cursor-pointer shrink-0"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <div>
+                  <label for="prodDesc" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Description / Details
+                  </label>
+                  <textarea
+                    id="prodDesc"
+                    rows="2"
+                    placeholder="Short summary of product features..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                  <button
+                    type="submit"
+                    id="saveProductBtn"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    Save Product
+                  </button>
+                  <button
+                    type="button"
+                    id="cancelEditBtn"
+                    class="hidden py-2.5 px-4 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-sm font-semibold transition cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Business Logo Settings Card -->
+            <div class="bg-white border border-brand-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <h2 class="text-lg font-bold text-brand-900 pb-3 mb-4 border-b border-brand-100">
+                Business Logo (MKG logo.png)
+              </h2>
+
+              <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-brand-50 border border-brand-200 mb-4">
+                <div class="w-14 h-14 rounded-xl bg-white border border-brand-200 p-1.5 flex items-center justify-center shrink-0">
+                  <img
+                    src="MKG logo.png"
+                    alt="MKG Logo Preview"
+                    id="adminLogoPreview"
+                    class="w-full h-full object-contain rounded-lg"
+                  />
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-brand-900">Header &amp; Footer Logo</p>
+                  <p class="text-xs text-brand-800/75 mt-0.5">
+                    Defaults to <code class="px-1 py-0.5 bg-brand-100 rounded text-brand-800">MKG logo.png</code> or upload your own logo file.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <label for="logoUploadInput" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Upload Custom Logo
+                  </label>
+                  <input
+                    type="file"
+                    id="logoUploadInput"
+                    accept="image/*"
+                    class="w-full text-xs text-brand-800 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-800 hover:file:bg-brand-200 cursor-pointer"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  id="resetLogoBtn"
+                  class="w-full py-2 px-3.5 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-semibold transition cursor-pointer"
+                >
+                  Reset to Default (MKG logo.png)
+                </button>
+              </div>
+            </div>
+
+            <!-- Admin Security (Change / Reset Password) Card -->
+            <div class="bg-white border border-brand-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <h2 class="text-lg font-bold text-brand-900 pb-3 mb-4 border-b border-brand-100">
+                Admin Security
+              </h2>
+
+              <form id="changePasswordForm" class="space-y-3.5">
+                <div>
+                  <label for="currentPwdInput" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Current Password *
+                  </label>
+                  <input
+                    type="password"
+                    id="currentPwdInput"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter current password"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="newPwdInput" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    New Password *
+                  </label>
+                  <input
+                    type="password"
+                    id="newPwdInput"
+                    required
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Minimum 4 characters"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="confirmNewPwdInput" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
+                    Confirm New Password *
+                  </label>
+                  <input
+                    type="password"
+                    id="confirmNewPwdInput"
+                    required
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Re-enter new password"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 focus:outline-none focus:bg-white focus:border-brand-500"
+                  />
+                </div>
+
+                <div class="pt-1 space-y-2">
+                  <button
+                    type="submit"
+                    class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    Update Admin Password
+                  </button>
+                  <button
+                    type="button"
+                    id="resetDefaultPwdBtn"
+                    class="w-full py-2 px-3.5 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-semibold transition cursor-pointer"
+                  >
+                    Reset Password to Default
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Manage Existing Products -->
+          <div class="lg:col-span-7 bg-white border border-brand-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-brand-100">
+              <h2 class="text-lg font-bold text-brand-900">
+                Manage Products (<span id="adminProductCount">0</span>)
+              </h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="exportCatalogBtn"
+                  class="px-2.5 py-1.5 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-semibold transition cursor-pointer"
+                  title="Download backup JSON of your products"
+                >
+                  Export Backup
+                </button>
+                <label
+                  for="importCatalogInput"
+                  class="px-2.5 py-1.5 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-semibold transition cursor-pointer"
+                  title="Restore products from a JSON backup file"
+                >
+                  Import Backup
+                </label>
+                <input type="file" id="importCatalogInput" accept="application/json,.json" class="hidden" />
+                <button
+                  type="button"
+                  id="restoreSamplesBtn"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-brand-700 hover:bg-brand-50 underline cursor-pointer"
+                >
+                  Sample Items
+                </button>
+              </div>
+            </div>
+
+            <div id="adminProductList" class="space-y-3"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-brand-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-brand-800/80">
+      <div class="flex items-center gap-2.5 font-bold text-brand-900">
+        <img
+          src="MKG logo.png"
+          alt="MKG sales logo"
+          id="footerLogo"
+          class="w-7 h-7 object-contain rounded-md bg-brand-100 p-0.5 border border-brand-200"
+        />
+        <span>MKG sales</span>
+      </div>
+      <span class="text-xs text-brand-800/65">&copy; <span id="footerYear"></span> MKG sales. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Product Image Lightbox Modal -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-50 bg-brand-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-brand-200 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-brand-100 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="lightboxTitle" class="text-base font-bold text-brand-900">Product Preview</h3>
+          <p id="lightboxPrice" class="text-xs font-semibold text-brand-700"></p>
+        </div>
+        <button
+          type="button"
+          id="closeLightboxBtn"
+          class="p-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-bold cursor-pointer"
+        >
+          Close ✕
+        </button>
+      </div>
+      <div class="bg-brand-50 p-4 flex items-center justify-center max-h-[68vh]">
+        <img id="lightboxImg" src="" alt="Product zoom" class="max-h-[60vh] w-auto object-contain rounded-xl shadow-xs" />
+      </div>
+      <div class="px-5 py-3.5 bg-white border-t border-brand-100 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="lightboxGetPriceBtn"
+          class="py-2 px-4 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 border border-brand-300 text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          Get Price
+        </button>
+        <button
+          type="button"
+          id="lightboxBuyBtn"
+          class="py-2 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          Buy on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal (Replaces confirm() per guidelines) -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-brand-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-brand-200 rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-brand-900">Delete Product?</h3>
+      <p id="deleteModalText" class="text-sm text-brand-800/80 mt-2">
+        Are you sure you want to remove this product?
+      </p>
+      <div class="flex justify-end gap-2.5 mt-5">
+        <button
+          type="button"
+          id="cancelDeleteModalBtn"
+          class="px-4 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-sm font-semibold cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="confirmDeleteModalBtn"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-brand-900 text-white px-4 py-3 rounded-xl shadow-xl border border-brand-500 text-xs sm:text-sm font-medium opacity-0 translate-y-3 pointer-events-none transition-all duration-200"
+  ></div>
+
+  <script>
+    // Target WhatsApp number in India international format
+    const WHATSAPP_NUMBER = "919934043216";
+    const DEFAULT_LOGO_PATH = "MKG logo.png";
+    const DEFAULT_ADMIN_PASSWORD = "MKG@monika";
+
+    const STORAGE_KEYS = {
+      products: "mkg_sales_products_v2",
+      logo: "mkg_sales_logo_v2",
+      adminHash: "mkg_sales_admin_pwd_hash_v2",
+      adminSession: "mkg_sales_admin_unlocked_v1"
+    };
+
+    const SAMPLE_PRODUCTS = [
+      {
+        id: "mkg-sample-1",
+        name: "MKG Pro Wireless Headphones",
+        price: "₹1,899",
+        link: "https://example.com/mkg-pro-headphones",
+        image: createPlaceholderSvgDataUrl("MKG Headphones", "#6b21a8", "#ffffff"),
+        description: "Deep bass, soft cushioned earcups, and 30-hour battery life."
+      },
+      {
+        id: "mkg-sample-2",
+        name: "MKG Smart LED Desk Lamp",
+        price: "₹1,249",
+        link: "https://example.com/mkg-led-desk-lamp",
+        image: createPlaceholderSvgDataUrl("MKG Desk Lamp", "#4c1d95", "#f3ebff"),
+        description: "3 color modes with touch dimmer for study and office desks."
+      },
+      {
+        id: "mkg-sample-3",
+        name: "MKG Vacuum Insulated Flask 1L",
+        price: "₹799",
+        link: "https://example.com/mkg-vacuum-flask",
+        image: createPlaceholderSvgDataUrl("MKG Flask 1L", "#581c87", "#faf7ff"),
+        description: "Stainless steel double-wall flask keeps drinks hot or cold for 24h."
+      }
+    ];
+
+    function createPlaceholderSvgDataUrl(label, bgHex, fgHex) {
+      const safeLabel = String(label || "MKG sales").slice(0, 24);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#3b0764"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="420" fill="url(#g)"/>
+        <circle cx="320" cy="185" r="76" fill="rgba(255,255,255,0.12)"/>
+        <text x="320" y="192" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="${fgHex}" text-anchor="middle">${escapeXml(safeLabel)}</text>
+        <text x="320" y="232" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="${fgHex}" opacity="0.8" text-anchor="middle">MKG sales</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "fnv-" + (h >>> 0).toString(16);
+    }
+
+    async function getDefaultAdminHash() {
+      return sha256Hex(DEFAULT_ADMIN_PASSWORD);
+    }
+
+    async function getStoredAdminHash() {
+      const defaultHash = await getDefaultAdminHash();
+      try {
+        // Clear legacy v1 hash if present so MKG@monika works immediately
+        localStorage.removeItem("mkg_sales_admin_pwd_hash_v1");
+        const saved = localStorage.getItem(STORAGE_KEYS.adminHash);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEYS.adminHash, defaultHash);
+          return defaultHash;
+        }
+        return saved;
+      } catch (err) {
+        return defaultHash;
+      }
+    }
+
+    function setStoredAdminHash(hash) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.adminHash, hash);
+      } catch (err) {
+        showToast("Could not persist password in browser storage.");
+      }
+    }
+
+    function isAdminUnlocked() {
+      try {
+        return sessionStorage.getItem(STORAGE_KEYS.adminSession) === "true";
+      } catch (err) {
+        return adminUnlockedFallback;
+      }
+    }
+
+    function setAdminUnlocked(unlocked) {
+      adminUnlockedFallback = unlocked;
+      try {
+        if (unlocked) {
+          sessionStorage.setItem(STORAGE_KEYS.adminSession, "true");
+        } else {
+          sessionStorage.removeItem(STORAGE_KEYS.adminSession);
+        }
+      } catch (err) {
+        // Fallback state already updated
+      }
+    }
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.products);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(SAMPLE_PRODUCTS));
+          return [...SAMPLE_PRODUCTS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...SAMPLE_PRODUCTS];
+      } catch (err) {
+        return [...SAMPLE_PRODUCTS];
+      }
+    }
+
+    function saveProducts(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(list));
+        return true;
+      } catch (err) {
+        showToast("Storage full! Try using a smaller photo or an image URL.");
+        return false;
+      }
+    }
+
+    function loadLogo() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.logo) || DEFAULT_LOGO_PATH;
+      } catch (err) {
+        return DEFAULT_LOGO_PATH;
+      }
+    }
+
+    function saveLogo(logoSrc) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.logo, logoSrc);
+        return true;
+      } catch (err) {
+        showToast("Logo file is too large for browser storage.");
+        return false;
+      }
+    }
+
+    // Compress uploaded images client-side so localStorage stays fast and reliable
+    function compressImageFile(file, maxDimension = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read file"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(String(reader.result || ""));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width <= maxDimension && height <= maxDimension && file.size < 350 * 1024) {
+              resolve(String(reader.result || ""));
+              return;
+            }
+            if (width > height && width > maxDimension) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else if (height > maxDimension) {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const outputType = file.type === "image/png" ? "image/png" : "image/jpeg";
+            resolve(canvas.toDataURL(outputType, quality));
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Application State
+    let products = loadProducts();
+    let currentLogo = loadLogo();
+    let uploadedProductImageData = "";
+    let pendingDeleteProductId = null;
+    let lightboxProductId = null;
+    let adminUnlockedFallback = false;
+    let toastTimeout = null;
+
+    // DOM Elements
+    const tabHomeBtn = document.getElementById("tabHomeBtn");
+    const tabAdminBtn = document.getElementById("tabAdminBtn");
+    const adminTabLockDot = document.getElementById("adminTabLockDot");
+    const brandHomeLink = document.getElementById("brandHomeLink");
+    const homeView = document.getElementById("homeView");
+    const adminView = document.getElementById("adminView");
+
+    const adminLoginGate = document.getElementById("adminLoginGate");
+    const adminUnlockedContent = document.getElementById("adminUnlockedContent");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+    const toggleLoginPwdBtn = document.getElementById("toggleLoginPwdBtn");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const backToStoreBtn = document.getElementById("backToStoreBtn");
+    const lockAdminBtn = document.getElementById("lockAdminBtn");
+
+    const changePasswordForm = document.getElementById("changePasswordForm");
+    const currentPwdInput = document.getElementById("currentPwdInput");
+    const newPwdInput = document.getElementById("newPwdInput");
+    const confirmNewPwdInput = document.getElementById("confirmNewPwdInput");
+    const resetDefaultPwdBtn = document.getElementById("resetDefaultPwdBtn");
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const productGrid = document.getElementById("productGrid");
+    const productCountBadge = document.getElementById("productCountBadge");
+
+    const headerLogo = document.getElementById("headerLogo");
+    const footerLogo = document.getElementById("footerLogo");
+    const adminLogoPreview = document.getElementById("adminLogoPreview");
+    const logoUploadInput = document.getElementById("logoUploadInput");
+    const resetLogoBtn = document.getElementById("resetLogoBtn");
+
+    const productForm = document.getElementById("productForm");
+    const productFormTitle = document.getElementById("productFormTitle");
+    const editProductId = document.getElementById("editProductId");
+    const prodName = document.getElementById("prodName");
+    const prodPrice = document.getElementById("prodPrice");
+    const prodLink = document.getElementById("prodLink");
+    const prodImageUrl = document.getElementById("prodImageUrl");
+    const prodImageFile = document.getElementById("prodImageFile");
+    const prodLivePreviewImg = document.getElementById("prodLivePreviewImg");
+    const prodPreviewHint = document.getElementById("prodPreviewHint");
+    const clearProdImgBtn = document.getElementById("clearProdImgBtn");
+    const prodDesc = document.getElementById("prodDesc");
+    const saveProductBtn = document.getElementById("saveProductBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const adminProductList = document.getElementById("adminProductList");
+    const adminProductCount = document.getElementById("adminProductCount");
+    const restoreSamplesBtn = document.getElementById("restoreSamplesBtn");
+    const exportCatalogBtn = document.getElementById("exportCatalogBtn");
+    const importCatalogInput = document.getElementById("importCatalogInput");
+
+    const deleteModal = document.getElementById("deleteModal");
+    const deleteModalText = document.getElementById("deleteModalText");
+    const cancelDeleteModalBtn = document.getElementById("cancelDeleteModalBtn");
+    const confirmDeleteModalBtn = document.getElementById("confirmDeleteModalBtn");
+
+    const imageLightboxModal = document.getElementById("imageLightboxModal");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxPrice = document.getElementById("lightboxPrice");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const lightboxGetPriceBtn = document.getElementById("lightboxGetPriceBtn");
+    const lightboxBuyBtn = document.getElementById("lightboxBuyBtn");
+
+    const toastEl = document.getElementById("toast");
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+      }, 3600);
+    }
+
+    function applyLogo(src) {
+      currentLogo = src || DEFAULT_LOGO_PATH;
+      const fallback = createPlaceholderSvgDataUrl("MKG", "#6b21a8", "#ffffff");
+      [headerLogo, footerLogo, adminLogoPreview].forEach((imgEl) => {
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = fallback;
+        };
+        imgEl.src = currentLogo;
+      });
+    }
+
+    function updateProductFormPreview() {
+      const fallback = createPlaceholderSvgDataUrl(prodName.value.trim() || "MKG sales", "#6b21a8", "#ffffff");
+      const urlVal = prodImageUrl.value.trim();
+      const activeSrc = uploadedProductImageData || urlVal || fallback;
+      prodLivePreviewImg.onerror = () => {
+        prodLivePreviewImg.onerror = null;
+        prodLivePreviewImg.src = fallback;
+      };
+      prodLivePreviewImg.src = activeSrc;
+
+      if (uploadedProductImageData) {
+        prodPreviewHint.textContent = "Uploaded photo ready to save.";
+        clearProdImgBtn.classList.remove("hidden");
+      } else if (urlVal) {
+        prodPreviewHint.textContent = "Showing image from URL.";
+        clearProdImgBtn.classList.remove("hidden");
+      } else {
+        prodPreviewHint.textContent = "Upload an image or paste a URL above to preview.";
+        clearProdImgBtn.classList.add("hidden");
+      }
+    }
+
+    function updateAdminLockUI() {
+      const unlocked = isAdminUnlocked();
+      adminLoginGate.classList.toggle("hidden", unlocked);
+      adminUnlockedContent.classList.toggle("hidden", !unlocked);
+      adminTabLockDot.classList.toggle("bg-emerald-400", unlocked);
+      adminTabLockDot.classList.toggle("bg-brand-500", !unlocked);
+      adminTabLockDot.title = unlocked ? "Admin Unlocked" : "Admin Locked";
+
+      if (unlocked) {
+        renderAdminList();
+      } else {
+        resetProductForm();
+        adminLoginError.classList.add("hidden");
+        adminPasswordInput.value = "";
+      }
+    }
+
+    function requireAdminAuth() {
+      if (!isAdminUnlocked()) {
+        updateAdminLockUI();
+        showToast("Admin password required to make changes.");
+        return false;
+      }
+      return true;
+    }
+
+    function lockAdminPanel(notify = true) {
+      setAdminUnlocked(false);
+      updateAdminLockUI();
+      if (notify) {
+        showToast("Admin Panel locked.");
+      }
+    }
+
+    function switchTab(tab) {
+      const isHome = tab === "home";
+      homeView.classList.toggle("hidden", !isHome);
+      adminView.classList.toggle("hidden", isHome);
+
+      if (isHome) {
+        tabHomeBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-brand-700 text-white shadow-xs";
+        tabAdminBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-brand-900 hover:bg-brand-200/70 flex items-center gap-1.5";
+        renderStorefront();
+      } else {
+        tabAdminBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-brand-700 text-white shadow-xs flex items-center gap-1.5";
+        tabHomeBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-brand-900 hover:bg-brand-200/70";
+        updateAdminLockUI();
+        if (!isAdminUnlocked()) {
+          setTimeout(() => adminPasswordInput.focus(), 50);
+        }
+      }
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    async function copyProductInfoToClipboard(product, mode = "buy") {
+      const lines = [
+        mode === "price" ? "MKG sales Price Inquiry" : "MKG sales Product Inquiry",
+        `Product: ${product.name}`,
+        mode === "price"
+          ? "Request: Please share the latest price and availability."
+          : `Price: ${product.price || "Price on Request"}`,
+        product.link ? `Link: ${product.link}` : "",
+        product.image && !product.image.startsWith("data:") ? `Photo: ${product.image}` : ""
+      ].filter(Boolean);
+
+      const textToCopy = lines.join("\n");
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(textToCopy);
+          return true;
+        }
+      } catch (err) {
+        // Fallback for sandboxed iframes
+      }
+      return copyTextFallback(textToCopy);
+    }
+
+    // Customer Storefront Rendering (Search-Only, No Categories)
+    function renderStorefront() {
+      const query = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+      const filtered = products.filter((item) => {
+        if (!query) return true;
+        return (
+          (item.name || "").toLowerCase().includes(query) ||
+          (item.price || "").toLowerCase().includes(query) ||
+          (item.description || "").toLowerCase().includes(query)
+        );
+      });
+
+      productCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "Product" : "Products"}`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `
+          <div class="col-span-full bg-white border-2 border-dashed border-brand-200 rounded-2xl p-10 text-center">
+            <p class="text-lg font-bold text-brand-900">No products found</p>
+            <p class="text-sm text-brand-800/70 mt-1">
+              ${query ? `No items match "${escapeHtml(searchInput.value)}". Try a different search term.` : "No products available yet. Use the Admin Panel to add products."}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const fallbackImg = createPlaceholderSvgDataUrl("MKG sales", "#6b21a8", "#ffffff");
+
+      productGrid.innerHTML = filtered
+        .map((product) => {
+          const imgSrc = product.image || fallbackImg;
+          const displayPrice = product.price && product.price.trim() ? product.price.trim() : "Price on Request";
+          return `
+            <article class="bg-white border border-brand-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col">
+              <div
+                onclick="openImageLightbox('${escapeHtml(product.id)}')"
+                title="Click to enlarge photo"
+                class="relative w-full h-52 bg-brand-100 border-b border-brand-100 overflow-hidden flex items-center justify-center cursor-zoom-in group"
+              >
+                <img
+                  src="${escapeHtml(imgSrc)}"
+                  alt="${escapeHtml(product.name)}"
+                  onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-brand-950/70 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition">
+                  Zoom
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-2">
+                  <h2 class="text-base sm:text-lg font-bold text-brand-900 leading-snug">
+                    ${escapeHtml(product.name)}
+                  </h2>
+                  ${
+                    product.link
+                      ? `<button
+                          type="button"
+                          onclick="handleCopyProductLink('${escapeHtml(product.id)}')"
+                          title="Copy product link"
+                          class="p-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 shrink-0 cursor-pointer transition"
+                        >
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                          </svg>
+                        </button>`
+                      : ""
+                  }
+                </div>
+                <div class="text-lg font-extrabold text-brand-700 mt-1">
+                  ${escapeHtml(displayPrice)}
+                </div>
+                <p class="text-xs sm:text-sm text-brand-800/75 mt-2 flex-1">
+                  ${escapeHtml(product.description || "")}
+                </p>
+                <div class="mt-4 pt-2 grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onclick="handleGetPriceClick('${escapeHtml(product.id)}')"
+                    class="w-full py-2.5 px-3 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 border border-brand-300 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 shrink-0 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                    <span>Get Price</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="handleBuyClick('${escapeHtml(product.id)}')"
+                    class="w-full py-2.5 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.41zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.25c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.86-9.89 9.86zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span>Buy</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openImageLightbox = function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      lightboxProductId = product.id;
+      const fallbackImg = createPlaceholderSvgDataUrl("MKG sales", "#6b21a8", "#ffffff");
+      lightboxTitle.textContent = product.name;
+      lightboxPrice.textContent = product.price && product.price.trim() ? product.price.trim() : "Price on Request";
+      lightboxImg.onerror = () => {
+        lightboxImg.onerror = null;
+        lightboxImg.src = fallbackImg;
+      };
+      lightboxImg.src = product.image || fallbackImg;
+      imageLightboxModal.classList.remove("hidden");
+    };
+
+    function closeImageLightbox() {
+      imageLightboxModal.classList.add("hidden");
+      lightboxProductId = null;
+    }
+
+    window.handleCopyProductLink = async function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product || !product.link) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(product.link);
+          showToast("Product link copied to clipboard!");
+          return;
+        }
+      } catch (err) {
+        // Fallback
+      }
+      if (copyTextFallback(product.link)) {
+        showToast("Product link copied to clipboard!");
+      }
+    };
+
+    // Get Price -> Opens WhatsApp Chat to 9934043216 asking for latest price/quote
+    window.handleGetPriceClick = async function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const messageLines = [
+        "Hello MKG sales, please share the latest price for this product:",
+        `• Product: ${product.name}`
+      ];
+
+      if (product.price && product.price.trim()) {
+        messageLines.push(`• Listed Price: ${product.price.trim()}`);
+      }
+      if (product.link) {
+        messageLines.push(`• Product Link: ${product.link}`);
+      }
+      if (product.image && !product.image.startsWith("data:")) {
+        messageLines.push(`• Product Photo: ${product.image}`);
+      }
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+      const copied = await copyProductInfoToClipboard(product, "price");
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      showToast(
+        copied
+          ? "Opening WhatsApp to get price — inquiry copied to clipboard."
+          : "Opening WhatsApp chat to get the latest price."
+      );
+    };
+
+    // Buy -> Opens WhatsApp Chat to 9934043216 with Pre-Filled Product Details + Clipboard Copy
+    window.handleBuyClick = async function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const messageLines = [
+        "Hello MKG sales, I would like to buy:",
+        `• Product: ${product.name}`,
+        `• Price: ${product.price && product.price.trim() ? product.price.trim() : "Please share price"}`
+      ];
+
+      if (product.link) {
+        messageLines.push(`• Product Link: ${product.link}`);
+      }
+      if (product.image && !product.image.startsWith("data:")) {
+        messageLines.push(`• Product Photo: ${product.image}`);
+      }
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+      const copied = await copyProductInfoToClipboard(product, "buy");
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      showToast(
+        copied
+          ? "Opening WhatsApp — product info & link copied to clipboard."
+          : "Opening WhatsApp chat with product details."
+      );
+    };
+
+    // Admin Panel Product Management
+    function renderAdminList() {
+      adminProductCount.textContent = String(products.length);
+      const fallbackImg = createPlaceholderSvgDataUrl("MKG", "#6b21a8", "#ffffff");
+
+      if (products.length === 0) {
+        adminProductList.innerHTML = `
+          <div class="border-2 border-dashed border-brand-200 rounded-xl p-8 text-center text-sm text-brand-800/70">
+            No products saved yet. Add your first product using the form on the left.
+          </div>
+        `;
+        return;
+      }
+
+      adminProductList.innerHTML = products
+        .map(
+          (product) => `
+          <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <img
+                src="${escapeHtml(product.image || fallbackImg)}"
+                alt="${escapeHtml(product.name)}"
+                onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';"
+                class="w-14 h-14 rounded-xl object-cover bg-white border border-brand-200 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-brand-900 truncate">
+                  ${escapeHtml(product.name)} <span class="text-brand-700">(${escapeHtml(product.price || "Price on Request")})</span>
+                </div>
+                <div class="text-xs text-brand-800/70 truncate mt-0.5">
+                  ${escapeHtml(product.link || "No link set")}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="startEditProduct('${escapeHtml(product.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-100 text-brand-900 border border-brand-200 text-xs font-semibold transition cursor-pointer"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onclick="promptDeleteProduct('${escapeHtml(product.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function resetProductForm() {
+      editProductId.value = "";
+      productForm.reset();
+      uploadedProductImageData = "";
+      productFormTitle.textContent = "Add New Product";
+      saveProductBtn.textContent = "Save Product";
+      cancelEditBtn.classList.add("hidden");
+      updateProductFormPreview();
+    }
+
+    window.startEditProduct = function (id) {
+      if (!requireAdminAuth()) return;
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
+
+      editProductId.value = product.id;
+      prodName.value = product.name || "";
+      prodPrice.value = product.price || "";
+      prodLink.value = product.link || "";
+      prodImageUrl.value = (product.image || "").startsWith("data:") ? "" : (product.image || "");
+      uploadedProductImageData = (product.image || "").startsWith("data:") ? product.image : "";
+      prodDesc.value = product.description || "";
+      prodImageFile.value = "";
+
+      productFormTitle.textContent = "Edit Product";
+      saveProductBtn.textContent = "Update Product";
+      cancelEditBtn.classList.remove("hidden");
+      updateProductFormPreview();
+      productForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.promptDeleteProduct = function (id) {
+      if (!requireAdminAuth()) return;
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
+
+      pendingDeleteProductId = id;
+      deleteModalText.textContent = `Are you sure you want to delete "${product.name}"?`;
+      deleteModal.classList.remove("hidden");
+    };
+
+    function closeDeleteModal() {
+      pendingDeleteProductId = null;
+      deleteModal.classList.add("hidden");
+    }
+
+    confirmDeleteModalBtn.addEventListener("click", () => {
+      if (!requireAdminAuth()) {
+        closeDeleteModal();
+        return;
+      }
+      if (!pendingDeleteProductId) return;
+      const target = products.find((p) => p.id === pendingDeleteProductId);
+      products = products.filter((p) => p.id !== pendingDeleteProductId);
+      saveProducts(products);
+
+      if (editProductId.value === pendingDeleteProductId) {
+        resetProductForm();
+      }
+      closeDeleteModal();
+      renderAdminList();
+      renderStorefront();
+      if (target) {
+        showToast(`Deleted "${target.name}".`);
+      }
+    });
+
+    cancelDeleteModalBtn.addEventListener("click", closeDeleteModal);
+    deleteModal.addEventListener("click", (e) => {
+      if (e.target === deleteModal) closeDeleteModal();
+    });
+
+    closeLightboxBtn.addEventListener("click", closeImageLightbox);
+    imageLightboxModal.addEventListener("click", (e) => {
+      if (e.target === imageLightboxModal) closeImageLightbox();
+    });
+    lightboxGetPriceBtn.addEventListener("click", () => {
+      if (lightboxProductId) handleGetPriceClick(lightboxProductId);
+    });
+    lightboxBuyBtn.addEventListener("click", () => {
+      if (lightboxProductId) handleBuyClick(lightboxProductId);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!imageLightboxModal.classList.contains("hidden")) closeImageLightbox();
+        if (!deleteModal.classList.contains("hidden")) closeDeleteModal();
+      }
+    });
+
+    prodImageFile.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedProductImageData = await compressImageFile(file);
+        prodImageUrl.value = "";
+        updateProductFormPreview();
+      } catch (err) {
+        showToast("Could not load selected image.");
+      }
+    });
+
+    prodImageUrl.addEventListener("input", () => {
+      if (prodImageUrl.value.trim()) {
+        uploadedProductImageData = "";
+        prodImageFile.value = "";
+      }
+      updateProductFormPreview();
+    });
+
+    prodName.addEventListener("input", () => {
+      if (!uploadedProductImageData && !prodImageUrl.value.trim()) {
+        updateProductFormPreview();
+      }
+    });
+
+    clearProdImgBtn.addEventListener("click", () => {
+      uploadedProductImageData = "";
+      prodImageUrl.value = "";
+      prodImageFile.value = "";
+      updateProductFormPreview();
+    });
+
+    productForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireAdminAuth()) return;
+
+      const name = prodName.value.trim();
+      const price = prodPrice.value.trim();
+      const link = prodLink.value.trim();
+      const imageUrl = prodImageUrl.value.trim();
+      const description = prodDesc.value.trim();
+
+      if (!name) {
+        showToast("Please enter the product name.");
+        return;
+      }
+
+      const existingId = editProductId.value;
+      const existingProduct = existingId ? products.find((p) => p.id === existingId) : null;
+
+      const finalImage =
+        uploadedProductImageData ||
+        imageUrl ||
+        (existingProduct ? existingProduct.image : "") ||
+        createPlaceholderSvgDataUrl(name, "#6b21a8", "#ffffff");
+
+      const updatedProducts = [...products];
+      if (existingId && existingProduct) {
+        const idx = updatedProducts.findIndex((p) => p.id === existingId);
+        updatedProducts[idx] = {
+          ...existingProduct,
+          name,
+          price,
+          link,
+          image: finalImage,
+          description
+        };
+        if (saveProducts(updatedProducts)) {
+          products = updatedProducts;
+          showToast(`Updated "${name}".`);
+          resetProductForm();
+          renderAdminList();
+          renderStorefront();
+        }
+      } else {
+        updatedProducts.unshift({
+          id: "mkg-" + Date.now(),
+          name,
+          price,
+          link,
+          image: finalImage,
+          description
+        });
+        if (saveProducts(updatedProducts)) {
+          products = updatedProducts;
+          showToast(`Added "${name}" to catalog.`);
+          resetProductForm();
+          renderAdminList();
+          renderStorefront();
+        }
+      }
+    });
+
+    cancelEditBtn.addEventListener("click", resetProductForm);
+
+    logoUploadInput.addEventListener("change", async (e) => {
+      if (!requireAdminAuth()) {
+        logoUploadInput.value = "";
+        return;
+      }
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 400, 0.9);
+        if (dataUrl && saveLogo(dataUrl)) {
+          applyLogo(dataUrl);
+          showToast("Updated business logo.");
+        }
+      } catch (err) {
+        showToast("Could not upload logo file.");
+      }
+    });
+
+    resetLogoBtn.addEventListener("click", () => {
+      if (!requireAdminAuth()) return;
+      try {
+        localStorage.removeItem(STORAGE_KEYS.logo);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      logoUploadInput.value = "";
+      applyLogo(DEFAULT_LOGO_PATH);
+      showToast("Reset logo to MKG logo.png.");
+    });
+
+    restoreSamplesBtn.addEventListener("click", () => {
+      if (!requireAdminAuth()) return;
+      const existingIds = new Set(products.map((p) => p.id));
+      const missingSamples = SAMPLE_PRODUCTS.filter((s) => !existingIds.has(s.id));
+      if (missingSamples.length === 0) {
+        showToast("Sample products are already in the catalog.");
+        return;
+      }
+      const merged = [...products, ...missingSamples];
+      if (saveProducts(merged)) {
+        products = merged;
+        renderAdminList();
+        renderStorefront();
+        showToast("Restored sample products.");
+      }
+    });
+
+    exportCatalogBtn.addEventListener("click", () => {
+      if (!requireAdminAuth()) return;
+      const payload = {
+        brand: "MKG sales",
+        exportedAt: new Date().toISOString(),
+        products
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mkg-sales-catalog-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Catalog backup downloaded.");
+    });
+
+    importCatalogInput.addEventListener("change", (e) => {
+      if (!requireAdminAuth()) {
+        importCatalogInput.value = "";
+        return;
+      }
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const importedList = Array.isArray(parsed) ? parsed : parsed.products;
+          if (!Array.isArray(importedList)) {
+            showToast("Invalid backup file format.");
+            return;
+          }
+          const sanitized = importedList
+            .filter((item) => item && typeof item.name === "string" && item.name.trim())
+            .map((item, idx) => ({
+              id: item.id || `mkg-imp-${Date.now()}-${idx}`,
+              name: String(item.name).trim(),
+              price: String(item.price || "").trim(),
+              link: String(item.link || "").trim(),
+              image: String(item.image || "").trim() || createPlaceholderSvgDataUrl(item.name, "#6b21a8", "#ffffff"),
+              description: String(item.description || "").trim()
+            }));
+          if (saveProducts(sanitized)) {
+            products = sanitized;
+            renderAdminList();
+            renderStorefront();
+            showToast(`Imported ${sanitized.length} products.`);
+          }
+        } catch (err) {
+          showToast("Could not read JSON backup file.");
+        } finally {
+          importCatalogInput.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Event Listeners: Admin Password Gate & Security Controls
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entered = adminPasswordInput.value.trim();
+      const enteredHash = await sha256Hex(entered);
+      const storedHash = await getStoredAdminHash();
+
+      if (entered === DEFAULT_ADMIN_PASSWORD && storedHash === (await getDefaultAdminHash()) || enteredHash === storedHash) {
+        adminLoginError.classList.add("hidden");
+        adminPasswordInput.value = "";
+        setAdminUnlocked(true);
+        updateAdminLockUI();
+        showToast("Admin Panel unlocked.");
+      } else {
+        adminLoginError.classList.remove("hidden");
+        adminPasswordInput.select();
+      }
+    });
+
+    toggleLoginPwdBtn.addEventListener("click", () => {
+      const isHidden = adminPasswordInput.type === "password";
+      adminPasswordInput.type = isHidden ? "text" : "password";
+      toggleLoginPwdBtn.textContent = isHidden ? "Hide" : "Show";
+    });
+
+    backToStoreBtn.addEventListener("click", () => switchTab("home"));
+    lockAdminBtn.addEventListener("click", () => lockAdminPanel(true));
+
+    changePasswordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!requireAdminAuth()) return;
+
+      const currentPwd = currentPwdInput.value.trim();
+      const newPwd = newPwdInput.value.trim();
+      const confirmPwd = confirmNewPwdInput.value.trim();
+
+      if (newPwd.length < 4) {
+        showToast("New password must be at least 4 characters.");
+        return;
+      }
+
+      if (newPwd !== confirmPwd) {
+        showToast("New password and confirmation do not match.");
+        return;
+      }
+
+      const currentHash = await sha256Hex(currentPwd);
+      const storedHash = await getStoredAdminHash();
+      if (currentHash !== storedHash) {
+        showToast("Current password is incorrect.");
+        return;
+      }
+
+      const newHash = await sha256Hex(newPwd);
+      setStoredAdminHash(newHash);
+      changePasswordForm.reset();
+      showToast("Admin password updated successfully.");
+    });
+
+    resetDefaultPwdBtn.addEventListener("click", async () => {
+      if (!requireAdminAuth()) return;
+      const defaultHash = await getDefaultAdminHash();
+      setStoredAdminHash(defaultHash);
+      changePasswordForm.reset();
+      showToast("Admin password reset to default.");
+    });
+
+    // Event Listeners: Navigation & Search
+    tabHomeBtn.addEventListener("click", () => switchTab("home"));
+    tabAdminBtn.addEventListener("click", () => switchTab("admin"));
+    brandHomeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("home");
+    });
+
+    searchInput.addEventListener("input", renderStorefront);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderStorefront();
+      searchInput.focus();
+    });
+
+    // Initialize App on Load
+    document.getElementById("footerYear").textContent = String(new Date().getFullYear());
+    getStoredAdminHash();
+    applyLogo(currentLogo);
+    updateProductFormPreview();
+    updateAdminLockUI();
+    renderStorefront();
+  </script>
+</body>
+</html>
